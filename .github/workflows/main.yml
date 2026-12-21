@@ -26,7 +26,7 @@ jobs:
       - name: Run Aqua Security Trivy (Vulnerability Assessment)
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: '${{ secrets.DOCKERHUB_USERNAME }}/devsec:latest'
+          image-ref: '${{ secrets.DOCKERHUB_USERNAME }}/devsec:v1'
           format: 'table'
           exit-code: '1'
           ignore-unfixed: true
@@ -41,5 +41,5 @@ jobs:
 
       - name: Push Compliant Secure Image to DockerHub
         run: |
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/devsec:latest
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/devsec:v1
 
