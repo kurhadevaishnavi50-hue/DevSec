@@ -21,7 +21,7 @@ jobs:
 
       - name: Build Local Production-Ready Docker Image
         run: |
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/devsec:latest .
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/devsec:v1 .
 
       - name: Run Aqua Security Trivy (Vulnerability Assessment)
         uses: aquasecurity/trivy-action@master
